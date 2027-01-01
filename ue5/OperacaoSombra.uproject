@@ -1,0 +1,15 @@
+{
+  "FileVersion": 3,
+  "EngineAssociation": "5.x",
+  "Category": "",
+  "Description": "OPERACAO SOMBRA - FPS tatico original (greybox)",
+  "Modules": [
+    { "Name": "OperacaoSombra", "Type": "Runtime", "LoadingPhase": "Default" }
+  ],
+  "Plugins": [
+    { "Name": "OnlineSubsystemEOS", "Enabled": true },
+    { "Name": "EnhancedInput", "Enabled": true },
+    { "Name": "GameplayAbilities", "Enabled": true },
+    { "Name": "ModelingToolsEditorMode", "Enabled": true, "TargetAllowList": ["Editor"] }
+  ]
+}
