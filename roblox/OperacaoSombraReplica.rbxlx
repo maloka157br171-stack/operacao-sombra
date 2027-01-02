@@ -1,0 +1,348 @@
+<roblox xmlns:xmime="http://www.w3.org/2005/05/xmlmime" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://www.roblox.com/roblox.xsd" version="4">
+<External>null</External><External>nil</External>
+<Item class="Workspace" referent="RBX8"><Properties><string name="Name">Workspace</string></Properties></Item>
+<Item class="Lighting" referent="RBX9"><Properties><string name="Name">Lighting</string></Properties></Item>
+<Item class="ReplicatedStorage" referent="RBX10"><Properties><string name="Name">ReplicatedStorage</string></Properties><Item class="ModuleScript" referent="RBX1"><Properties><string name="Name">Config</string><ProtectedString name="Source"><![CDATA[-- OPERACAO SOMBRA (replica Roblox) - configuracao do nucleo
+-- Dados do design: replica-roblox-design.md (Sistema de Armamento 2.0)
+local Config = {}
+
+Config.HPBase = 100
+Config.MochilaKg = 25
+-- velocidade por peso: {limiteKg, multiplicador}
+Config.VelocidadePorPeso = { {12, 1.0}, {18, 0.90}, {25, 0.80} }
+
+-- Dano base por calibre (energia real, design secao dano por regiao)
+Config.DanoCalibre = {
+	["9mm"] = 26, [".45 ACP"] = 26, ["5.56x45"] = 38, ["7.62x51"] = 60,
+	[".338 Lapua"] = 90, ["12 slug"] = 70, ["12 buck"] = 12, -- buck: por projetil
+	[".50 BMG"] = 90, -- TODO conferir na ficha da F-50 Precisao (design nao traz o numero)
+}
+
+-- Multiplicador por regiao; cabeca/pescoco fatais (nil = fatal)
+Config.Regiao = {
+	Cabeca = "fatal", Pescoco = "fatal", Peito = 1.5, Abdomen = 1.0,
+	Bracos = 0.5, Pernas = 0.5, Maos = 0.3, Pes = 0.3,
+}
+Config.RaspaoHP = 5 -- proposta: ate 15 cm sem acerto direto
+
+-- 12 armas iniciais (outras 69 depois, por levas)
+-- pesoKg: TODO peso real arma por arma; valores de categoria sao proposta
+Config.Armas = {
+	{ nome = "P-9", classe = "Pistola", calibre = "9mm", pesoKg = 0.9 },
+	{ nome = "P-45 Pesada", classe = "Pistola", calibre = ".45 ACP", pesoKg = 1.1 },
+	{ nome = "F-556", classe = "Rifle", calibre = "5.56x45", pesoKg = 3.4 },
+	{ nome = "F-762 Pesado", classe = "Rifle", calibre = "7.62x51", pesoKg = 4.4 },
+	{ nome = "SMG-5", classe = "SMG", calibre = "9mm", pesoKg = 2.9 },
+	{ nome = "SMG-9", classe = "SMG", calibre = "9mm", pesoKg = 2.7 },
+	{ nome = "E-12 Pump", classe = "Shotgun", calibre = "12 buck", pesoKg = 3.2 },
+	{ nome = "E-12 Semi", classe = "Shotgun", calibre = "12 buck", pesoKg = 3.8 },
+	{ nome = "DMR-308", classe = "DMR", calibre = "7.62x51", pesoKg = 4.6 },
+	{ nome = "F-50 Precisao", classe = "Precisao", calibre = ".50 BMG", pesoKg = 13.5 },
+	{ nome = "LMG-100", classe = "Suporte", calibre = "5.56x45", pesoKg = 7.5 },
+	{ nome = "Faca de Combate", classe = "Branca", calibre = "branca", pesoKg = 0.3 },
+}
+-- Loadout: 1 pistola + ate 2 grandes (max 3) + branca sempre
+Config.LoadoutMaxArmas = 3
+
+-- Coletes (NIJ): so torso; parado passa 30% trauma; quebrado protege 20%
+Config.Coletes = {
+	Leve = { nivel = "IIIA", pesoKg = 2.5, durabilidade = 200 },
+	Pesado = { nivel = "III", pesoKg = 9.0, durabilidade = 350 },
+	Maximo = { nivel = "IV", pesoKg = 10.0, durabilidade = 500 },
+}
+Config.ColeteTrauma = 0.30
+Config.ColeteQuebrado = 0.20
+-- Capacete IIIA: casca (topo/atras/lados) para pistola (30 trauma);
+-- rosto/mandibula/pescoco/orelha desprotegidos = dano cheio fatal;
+-- fuzil na casca penetra, fatal
+Config.Capacete = { nivel = "IIIA", pesoKg = 1.3, durabilidade = 150, traumaPistola = 30 }
+
+-- Penetracao v1 por calibre: dano apos atravessar =
+-- base x retencao do calibre ^ custo em camadas do material
+-- (correcao do analista 2027-01-02; NAO e divisao).
+-- Ex.: 7.62x51 base 60 por tijolo simples (custo 2) = 60 x 0,85^2 = 43,35.
+Config.CustoCamada = {
+	drywall = 1, madeira = 1, tijoloSimples = 2, tijoloDuplo = 4,
+	blocoOco = 2, concretoFino = 3, acoFino = 2,
+}
+-- maxCamadas por calibre (design: pistola/5.56 nao atravessam tijolo num tiro;
+-- 7.62x51 simples e duplo; .338/.50 quase tudo).
+-- retencao por calibre (analista 2027-01-02): 9mm/.45 0,75; 5.56 0,60;
+-- 7.62x39 0,80; 7.62x51 0,85; .50 0,90; 12 lesma 0,75.
+-- .338 0,85 e 12 buck 0,60 conferidos com a tabela do UE5 (analista 2027-01-02).
+Config.Penetracao = {
+	["9mm"] = { maxCamadas = 1, retencao = 0.75 },
+	[".45 ACP"] = { maxCamadas = 1, retencao = 0.75 },
+	["5.56x45"] = { maxCamadas = 1, retencao = 0.60 },
+	["7.62x39"] = { maxCamadas = 2, retencao = 0.80 }, -- simples sim, duplo nao; dano base TODO
+	["7.62x51"] = { maxCamadas = 4, retencao = 0.85 },
+	[".338 Lapua"] = { maxCamadas = 6, retencao = 0.85 },
+	[".50 BMG"] = { maxCamadas = 8, retencao = 0.90 },
+	["12 slug"] = { maxCamadas = 1, retencao = 0.75 },
+	["12 buck"] = { maxCamadas = 1, retencao = 0.60 },
+}
+
+-- Partidas
+Config.Classica = { vitorias = 3, maxRodadas = 5, trocaApos = 2, preparo = 30, acao = 180,
+	xp = { vitoria = 100, derrota = 40, rodada = 15, abate = 5, objetivo = 25 } }
+Config.Ranqueada = { vitorias = 4, maxRodadas = 9, overtime = 3, trocaApos = 3,
+	preparo = 45, acao = 180, colocacoes = 5, rpVitoria = 30, rpAbandonoExtra = -15,
+	rpDerrota = nil, -- TODO decisao pendente
+	resetSuaveRP = 300, temporadaMeses = 3 } -- proposta
+Config.Divisoes = { "Bronze", "Prata", "Ouro", "Platina", "Diamante" } -- 5, decisao Mateus
+Config.RPPorDivisao = 100
+
+-- Granadas/C4: max 2 de mao + 1 pesado
+Config.Granadas = { mao = { "M67", "M18", "M84" }, pesado = { "Claymore", "C4" },
+	maxMao = 2, maxPesado = 1 }
+
+-- Chat (decisao Mateus): aproximacao revela posicao (risco Intruder),
+-- chat do time a qualquer distancia. Texto via TextChatService
+-- (voz por proximidade no Roblox e so 13+ verificado).
+Config.Chat = {
+	raioAproximacaoStuds = 50, -- proposta: ~14 m; ajustar em teste
+	canalAproximacao = "Aproximacao",
+	canalTime = "Time",
+}
+
+return Config
+]]></ProtectedString></Properties></Item></Item>
+<Item class="ServerScriptService" referent="RBX11"><Properties><string name="Name">ServerScriptService</string></Properties><Item class="Script" referent="RBX2"><Properties><string name="Name">Chat</string><ProtectedString name="Source"><![CDATA[-- Chat em texto (TextChatService): aproximacao + time
+-- Aproximacao: quem esta dentro do raio ve, inclusive inimigo
+-- (falar perto revela a posicao, risco estilo Intruder).
+-- Time: so o proprio time, qualquer distancia.
+local TextChatService = game:GetService("TextChatService")
+local Players = game:GetService("Players")
+local Config = require(game.ReplicatedStorage:WaitForChild("Config"))
+
+local function posicao(jogador)
+	local char = jogador and jogador.Character
+	local root = char and char:FindFirstChild("HumanoidRootPart")
+	return root and root.Position or nil
+end
+
+local function mesmoTime(a, b)
+	return a:GetAttribute("Time") ~= nil
+		and a:GetAttribute("Time") == b:GetAttribute("Time")
+end
+
+local function criarCanal(nome, deveEntregar)
+	local canal = TextChatService:FindFirstChild(nome)
+	if not canal then
+		canal = Instance.new("TextChannel")
+		canal.Name = nome
+		canal.Parent = TextChatService
+	end
+	-- ShouldDeliverCallback roda no servidor por destinatario
+	canal.ShouldDeliverCallback = function(mensagem, fonteDestino)
+		local remetente = Players:GetPlayerByUserId(mensagem.TextSource.UserId)
+		local destino = Players:GetPlayerByUserId(fonteDestino.UserId)
+		if not remetente or not destino then return false end
+		if remetente == destino then return true end
+		return deveEntregar(remetente, destino)
+	end
+	return canal
+end
+
+criarCanal(Config.Chat.canalAproximacao, function(remetente, destino)
+	local a, b = posicao(remetente), posicao(destino)
+	if not a or not b then return false end
+	return (a - b).Magnitude <= Config.Chat.raioAproximacaoStuds
+end)
+
+criarCanal(Config.Chat.canalTime, function(remetente, destino)
+	return mesmoTime(remetente, destino)
+end)
+
+-- TODO: interface de troca de canal no cliente (tecla/botao PC+mobile),
+-- indicador visual de qual canal esta ativo, e teste no Studio do
+-- ShouldDeliverCallback com 2+ jogadores (distancia e time).
+print("Chat pronto: aproximacao", Config.Chat.raioAproximacaoStuds, "studs + time")
+]]></ProtectedString></Properties></Item><Item class="ModuleScript" referent="RBX3"><Properties><string name="Name">Damage</string><ProtectedString name="Source"><![CDATA[-- Dano por regiao com colete e capacete (servidor, autoritativo)
+local Config = require(game.ReplicatedStorage:WaitForChild("Config"))
+local Damage = {}
+
+local function ehPistola(calibre)
+	return calibre == "9mm" or calibre == ".45 ACP"
+end
+
+-- Retorna dano final (numero) ou "fatal"
+function Damage.calcular(calibre, regiao, alvo)
+	-- alvo: { colete = "Leve"|"Pesado"|"Maximo"|nil, coleteQuebrado = bool,
+	--         capacete = bool, zonaCapacete = "casca"|"rosto" }
+	local base = Config.DanoCalibre[calibre]
+	if not base then return 0 end
+	local mult = Config.Regiao[regiao]
+	if mult == "fatal" then
+		if regiao == "Cabeca" and alvo.capacete and alvo.zonaCapacete == "casca" then
+			if ehPistola(calibre) then return Config.Capacete.traumaPistola end
+			return "fatal" -- fuzil penetra a casca
+		end
+		return "fatal" -- rosto/mandibula/pescoco/orelha ou sem capacete
+	end
+	local dano = base * mult
+	if (regiao == "Peito" or regiao == "Abdomen") and alvo.colete then
+		if alvo.coleteQuebrado then
+			dano = dano * (1 - Config.ColeteQuebrado)
+		else
+			-- TODO: checar se o calibre atravessa o nivel do colete
+			-- (ex.: .338 atravessa o Maximo; 5.7 atravessa o Leve)
+			dano = dano * Config.ColeteTrauma
+		end
+	end
+	return dano
+end
+
+function Damage.raspao()
+	return Config.RaspaoHP
+end
+
+-- Penetracao por calibre: paredes = lista de materiais atravessados
+-- Retorna dano restante ou nil se a bala para
+function Damage.penetracao(calibre, danoBase, paredes)
+	local p = Config.Penetracao[calibre]
+	if not p then return nil end
+	local camadas = 0
+	for _, material in ipairs(paredes) do
+		local custo = Config.CustoCamada[material]
+		if not custo then return nil end
+		camadas += custo
+	end
+	if camadas > p.maxCamadas then return nil end
+	return danoBase * (p.retencao ^ camadas)
+end
+
+return Damage
+]]></ProtectedString></Properties></Item><Item class="Script" referent="RBX4"><Properties><string name="Name">GameMode</string><ProtectedString name="Source"><![CDATA[-- GameMode: classica primeiro a 3 / ranqueada primeiro a 4 (5 divisoes)
+-- TODO ligar: spawn nos sites A/B, objetivo maleta/extracao, fim de rodada
+-- por eliminacao/objetivo/tempo, placar na tela, XP/RP persistentes (DataStore)
+local Config = require(game.ReplicatedStorage:WaitForChild("Config"))
+local Teams = require(script.Parent:WaitForChild("Teams"))
+
+local modo = "Classica" -- TODO escolha no lobby
+local regras = Config[modo]
+local placar = { Ataque = 0, Defesa = 0 }
+local rodada = 0
+
+local function partidaAcabou()
+	local limite = regras.maxRodadas
+	if modo == "Ranqueada" and placar.Ataque == 3 and placar.Defesa == 3 then
+		limite = regras.maxRodadas + regras.overtime -- overtime ate 3
+	end
+	if placar.Ataque >= regras.vitorias and rodada >= regras.vitorias then
+		-- na ranqueada 3-3 vai pro overtime: so fecha com 5 no overtime
+		if modo == "Ranqueada" and placar.Defesa >= 3 and placar.Ataque < 5 then return false end
+		return true
+	end
+	if placar.Defesa >= regras.vitorias and rodada >= regras.vitorias then
+		if modo == "Ranqueada" and placar.Ataque >= 3 and placar.Defesa < 5 then return false end
+		return true
+	end
+	return rodada >= limite
+end
+
+local function rodadaTerminou(vencedor)
+	rodada += 1
+	placar[vencedor] += 1
+	print(string.format("Rodada %d: %s | Ataque %d x %d Defesa",
+		rodada, vencedor, placar.Ataque, placar.Defesa))
+	if rodada == regras.trocaApos then
+		Teams.trocarLados()
+		placar.Ataque, placar.Defesa = placar.Defesa, placar.Ataque
+		print("Troca de lado")
+	end
+	return partidaAcabou()
+end
+
+-- RP ranqueada: vitoria +30, abandono derrota + -15 extra,
+-- escudo de rebaixamento (cai de divisao fica com 0 RP na atual),
+-- 5 colocacoes, reset suave. RP de derrota: decisao pendente (Config).
+local function aplicarRP(rpAtual, resultado)
+	if resultado == "vitoria" then return rpAtual + Config.Ranqueada.rpVitoria end
+	if resultado == "abandono" then
+		return math.max(0, rpAtual + (Config.Ranqueada.rpDerrota or 0)
+			+ Config.Ranqueada.rpAbandonoExtra)
+	end
+	return rpAtual -- derrota: aguardando valor
+end
+
+-- TODO loop real: preparo -> acao -> fim de rodada -> proxima
+print("GameMode pronto:", modo, "| divisoes:", table.concat(Config.Divisoes, ", "))
+]]></ProtectedString></Properties></Item><Item class="ModuleScript" referent="RBX5"><Properties><string name="Name">Teams</string><ProtectedString name="Source"><![CDATA[-- Times 5v5 ataque/defesa
+local Teams = {}
+Teams.Ataque = {}
+Teams.Defesa = {}
+
+function Teams.entrar(jogador)
+	if #Teams.Ataque <= #Teams.Defesa and #Teams.Ataque < 5 then
+		table.insert(Teams.Ataque, jogador)
+		return "Ataque"
+	elseif #Teams.Defesa < 5 then
+		table.insert(Teams.Defesa, jogador)
+		return "Defesa"
+	end
+	return nil -- cheio: espectador/fila (TODO)
+end
+
+function Teams.trocarLados()
+	Teams.Ataque, Teams.Defesa = Teams.Defesa, Teams.Ataque
+end
+
+return Teams
+]]></ProtectedString></Properties></Item><Item class="ModuleScript" referent="RBX6"><Properties><string name="Name">Weapons</string><ProtectedString name="Source"><![CDATA[-- Loadout, peso e velocidade
+local Config = require(game.ReplicatedStorage:WaitForChild("Config"))
+local Weapons = {}
+
+local porNome = {}
+for _, arma in ipairs(Config.Armas) do porNome[arma.nome] = arma end
+
+-- Valida loadout: 1 pistola + ate 2 grandes + branca sempre; peso <= 25 kg
+function Weapons.validarLoadout(nomes, pesoExtraKg)
+	local pistolas, grandes, peso = 0, 0, pesoExtraKg or 0
+	for _, nome in ipairs(nomes) do
+		local arma = porNome[nome]
+		if not arma then return false, "arma desconhecida: " .. nome end
+		if arma.classe == "Pistola" then pistolas += 1
+		elseif arma.classe ~= "Branca" then grandes += 1 end
+		peso += arma.pesoKg
+	end
+	if pistolas > 1 then return false, "maximo 1 pistola" end
+	if grandes > 2 then return false, "maximo 2 armas grandes" end
+	if pistolas + grandes > Config.LoadoutMaxArmas then return false, "maximo 3 armas" end
+	if peso > Config.MochilaKg then return false, "mochila acima de 25 kg" end
+	return true, peso
+end
+
+function Weapons.velocidade(pesoKg)
+	for _, faixa in ipairs(Config.VelocidadePorPeso) do
+		if pesoKg <= faixa[1] then return faixa[2] end
+	end
+	return 0 -- acima de 25 kg nao pega mais nada
+end
+
+return Weapons
+]]></ProtectedString></Properties></Item></Item>
+<Item class="StarterPlayer" referent="RBX13"><Properties><string name="Name">StarterPlayer</string></Properties><Item class="StarterPlayerScripts" referent="RBX12"><Properties><string name="Name">StarterPlayerScripts</string></Properties><Item class="LocalScript" referent="RBX7"><Properties><string name="Name">DamageScreen</string><ProtectedString name="Source"><![CDATA[-- Dano na tela: bordas vermelhas em qualquer dano (ate raspao),
+-- forca pelo dano, HP < 30 pulsa. TODO ligar no evento de dano do servidor
+-- e na direcao do tiro (borda do lado de onde veio).
+local Players = game:GetService("Players")
+local gui = Instance.new("ScreenGui")
+gui.Name = "DanoNaTela"
+gui.Parent = Players.LocalPlayer:WaitForChild("PlayerGui")
+
+local bordas = {}
+for _, lado in ipairs({ "Topo", "Baixo", "Esquerda", "Direita" }) do
+	local f = Instance.new("Frame")
+	f.Name = lado
+	f.BackgroundColor3 = Color3.fromRGB(180, 0, 0)
+	f.BackgroundTransparency = 1
+	f.BorderSizePixel = 0
+	f.Parent = gui
+	bordas[lado] = f
+end
+-- TODO posicionar as bordas nas extremidades e animar o flash (~0.1s,
+-- some em 0.5-1s); centro da tela sempre limpo
+]]></ProtectedString></Properties></Item></Item></Item>
+<Item class="Teams" referent="RBX14"><Properties><string name="Name">Teams</string></Properties></Item>
+<Item class="TextChatService" referent="RBX15"><Properties><string name="Name">TextChatService</string></Properties></Item>
+</roblox>
