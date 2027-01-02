@@ -1,0 +1,472 @@
+{
+  "meta": {
+    "jogo": "OPERACAO SOMBRA",
+    "versao_dados": "1.0.0",
+    "regra": "Tudo funcional liberado desde o primeiro minuto; skins somente por tempo, conquista e rank (Mateus, 2027-01-01).",
+    "fontes": [
+      "05-progressao-e-dificuldade.md",
+      "12-progressao-skins-tempo-conquista-rank.md"
+    ],
+    "formula_xp": "XP(n) = multiplo de 10 mais proximo de 100 * n^1.2, n=1..29",
+    "xp_total_nivel_30": 77820,
+    "tempo_tipico_total_h": 75.8
+  },
+  "arsenal_liberado": {
+    "armas": "todas",
+    "acessorios": "todos",
+    "operadores": "todos",
+    "habilidades": "todas",
+    "gadgets": "todos",
+    "mapas": "todos",
+    "modos": "todos",
+    "acessibilidade_configuracoes_remapeamento": "sempre liberados",
+    "regra": "Nenhum item funcional e desbloqueio de progressao. Conteudo funcional novo entra liberado para todos no mesmo dia."
+  },
+  "regras_skins": {
+    "vias": [
+      "tempo",
+      "conquista",
+      "rank"
+    ],
+    "expira": false,
+    "compravel": false,
+    "progresso_regride": false,
+    "vantagem_funcional_ou_visibilidade": false,
+    "conquista_tem_via_solo": true
+  },
+  "niveis": [
+    {
+      "nivel": 1,
+      "xp_para_proximo": 100,
+      "xp_acumulado": 0,
+      "tempo_tipico_acumulado_h": 0.0,
+      "skin_tempo": null
+    },
+    {
+      "nivel": 2,
+      "xp_para_proximo": 230,
+      "xp_acumulado": 100,
+      "tempo_tipico_acumulado_h": 0.1,
+      "skin_tempo": "skin_tempo_01"
+    },
+    {
+      "nivel": 3,
+      "xp_para_proximo": 370,
+      "xp_acumulado": 330,
+      "tempo_tipico_acumulado_h": 0.5,
+      "skin_tempo": "skin_tempo_02"
+    },
+    {
+      "nivel": 4,
+      "xp_para_proximo": 530,
+      "xp_acumulado": 700,
+      "tempo_tipico_acumulado_h": 1.0,
+      "skin_tempo": null
+    },
+    {
+      "nivel": 5,
+      "xp_para_proximo": 690,
+      "xp_acumulado": 1230,
+      "tempo_tipico_acumulado_h": 1.8,
+      "skin_tempo": "skin_tempo_03"
+    },
+    {
+      "nivel": 6,
+      "xp_para_proximo": 860,
+      "xp_acumulado": 1920,
+      "tempo_tipico_acumulado_h": 2.7,
+      "skin_tempo": null
+    },
+    {
+      "nivel": 7,
+      "xp_para_proximo": 1030,
+      "xp_acumulado": 2780,
+      "tempo_tipico_acumulado_h": 4.0,
+      "skin_tempo": null
+    },
+    {
+      "nivel": 8,
+      "xp_para_proximo": 1210,
+      "xp_acumulado": 3810,
+      "tempo_tipico_acumulado_h": 5.4,
+      "skin_tempo": "skin_tempo_04"
+    },
+    {
+      "nivel": 9,
+      "xp_para_proximo": 1400,
+      "xp_acumulado": 5020,
+      "tempo_tipico_acumulado_h": 6.8,
+      "skin_tempo": null
+    },
+    {
+      "nivel": 10,
+      "xp_para_proximo": 1580,
+      "xp_acumulado": 6420,
+      "tempo_tipico_acumulado_h": 8.3,
+      "skin_tempo": "skin_tempo_05"
+    },
+    {
+      "nivel": 11,
+      "xp_para_proximo": 1780,
+      "xp_acumulado": 8000,
+      "tempo_tipico_acumulado_h": 10.1,
+      "skin_tempo": null
+    },
+    {
+      "nivel": 12,
+      "xp_para_proximo": 1970,
+      "xp_acumulado": 9780,
+      "tempo_tipico_acumulado_h": 12.1,
+      "skin_tempo": "skin_tempo_06"
+    },
+    {
+      "nivel": 13,
+      "xp_para_proximo": 2170,
+      "xp_acumulado": 11750,
+      "tempo_tipico_acumulado_h": 14.3,
+      "skin_tempo": null
+    },
+    {
+      "nivel": 14,
+      "xp_para_proximo": 2370,
+      "xp_acumulado": 13920,
+      "tempo_tipico_acumulado_h": 16.7,
+      "skin_tempo": null
+    },
+    {
+      "nivel": 15,
+      "xp_para_proximo": 2580,
+      "xp_acumulado": 16290,
+      "tempo_tipico_acumulado_h": 19.3,
+      "skin_tempo": "skin_tempo_07"
+    },
+    {
+      "nivel": 16,
+      "xp_para_proximo": 2790,
+      "xp_acumulado": 18870,
+      "tempo_tipico_acumulado_h": 22.2,
+      "skin_tempo": null
+    },
+    {
+      "nivel": 17,
+      "xp_para_proximo": 3000,
+      "xp_acumulado": 21660,
+      "tempo_tipico_acumulado_h": 24.8,
+      "skin_tempo": null
+    },
+    {
+      "nivel": 18,
+      "xp_para_proximo": 3210,
+      "xp_acumulado": 24660,
+      "tempo_tipico_acumulado_h": 27.7,
+      "skin_tempo": "skin_tempo_08"
+    },
+    {
+      "nivel": 19,
+      "xp_para_proximo": 3420,
+      "xp_acumulado": 27870,
+      "tempo_tipico_acumulado_h": 30.7,
+      "skin_tempo": null
+    },
+    {
+      "nivel": 20,
+      "xp_para_proximo": 3640,
+      "xp_acumulado": 31290,
+      "tempo_tipico_acumulado_h": 34.0,
+      "skin_tempo": null
+    },
+    {
+      "nivel": 21,
+      "xp_para_proximo": 3860,
+      "xp_acumulado": 34930,
+      "tempo_tipico_acumulado_h": 37.5,
+      "skin_tempo": "skin_tempo_09"
+    },
+    {
+      "nivel": 22,
+      "xp_para_proximo": 4080,
+      "xp_acumulado": 38790,
+      "tempo_tipico_acumulado_h": 41.1,
+      "skin_tempo": null
+    },
+    {
+      "nivel": 23,
+      "xp_para_proximo": 4310,
+      "xp_acumulado": 42870,
+      "tempo_tipico_acumulado_h": 45.0,
+      "skin_tempo": null
+    },
+    {
+      "nivel": 24,
+      "xp_para_proximo": 4530,
+      "xp_acumulado": 47180,
+      "tempo_tipico_acumulado_h": 49.1,
+      "skin_tempo": "skin_tempo_10"
+    },
+    {
+      "nivel": 25,
+      "xp_para_proximo": 4760,
+      "xp_acumulado": 51710,
+      "tempo_tipico_acumulado_h": 53.1,
+      "skin_tempo": null
+    },
+    {
+      "nivel": 26,
+      "xp_para_proximo": 4990,
+      "xp_acumulado": 56470,
+      "tempo_tipico_acumulado_h": 57.2,
+      "skin_tempo": null
+    },
+    {
+      "nivel": 27,
+      "xp_para_proximo": 5220,
+      "xp_acumulado": 61460,
+      "tempo_tipico_acumulado_h": 61.6,
+      "skin_tempo": "skin_tempo_11"
+    },
+    {
+      "nivel": 28,
+      "xp_para_proximo": 5450,
+      "xp_acumulado": 66680,
+      "tempo_tipico_acumulado_h": 66.1,
+      "skin_tempo": null
+    },
+    {
+      "nivel": 29,
+      "xp_para_proximo": 5690,
+      "xp_acumulado": 72130,
+      "tempo_tipico_acumulado_h": 70.8,
+      "skin_tempo": null
+    },
+    {
+      "nivel": 30,
+      "xp_para_proximo": null,
+      "xp_acumulado": 77820,
+      "tempo_tipico_acumulado_h": 75.8,
+      "skin_tempo": "skin_tempo_12"
+    }
+  ],
+  "skins_tempo": [
+    {
+      "id": "skin_tempo_01",
+      "via": "tempo",
+      "nivel_requerido": 2,
+      "xp_acumulado_requerido": 100
+    },
+    {
+      "id": "skin_tempo_02",
+      "via": "tempo",
+      "nivel_requerido": 3,
+      "xp_acumulado_requerido": 330
+    },
+    {
+      "id": "skin_tempo_03",
+      "via": "tempo",
+      "nivel_requerido": 5,
+      "xp_acumulado_requerido": 1230
+    },
+    {
+      "id": "skin_tempo_04",
+      "via": "tempo",
+      "nivel_requerido": 8,
+      "xp_acumulado_requerido": 3810
+    },
+    {
+      "id": "skin_tempo_05",
+      "via": "tempo",
+      "nivel_requerido": 10,
+      "xp_acumulado_requerido": 6420
+    },
+    {
+      "id": "skin_tempo_06",
+      "via": "tempo",
+      "nivel_requerido": 12,
+      "xp_acumulado_requerido": 9780
+    },
+    {
+      "id": "skin_tempo_07",
+      "via": "tempo",
+      "nivel_requerido": 15,
+      "xp_acumulado_requerido": 16290
+    },
+    {
+      "id": "skin_tempo_08",
+      "via": "tempo",
+      "nivel_requerido": 18,
+      "xp_acumulado_requerido": 24660
+    },
+    {
+      "id": "skin_tempo_09",
+      "via": "tempo",
+      "nivel_requerido": 21,
+      "xp_acumulado_requerido": 34930
+    },
+    {
+      "id": "skin_tempo_10",
+      "via": "tempo",
+      "nivel_requerido": 24,
+      "xp_acumulado_requerido": 47180
+    },
+    {
+      "id": "skin_tempo_11",
+      "via": "tempo",
+      "nivel_requerido": 27,
+      "xp_acumulado_requerido": 61460
+    },
+    {
+      "id": "skin_tempo_12",
+      "via": "tempo",
+      "nivel_requerido": 30,
+      "xp_acumulado_requerido": 77820
+    }
+  ],
+  "fontes_xp": [
+    {
+      "id": "concluir_partida",
+      "xp": 120,
+      "regras": "Qualquer resultado; queda de conexao mantem proporcional aos objetivos."
+    },
+    {
+      "id": "vitoria_equipe",
+      "xp": 30,
+      "regras": "Bonus pequeno sobre a conclusao."
+    },
+    {
+      "id": "objetivo_principal_equipe",
+      "xp": 60,
+      "teto_por_partida": 180,
+      "regras": "Creditado a toda a equipe."
+    },
+    {
+      "id": "objetivo_secundario",
+      "xp": 40,
+      "teto_por_partida": 80
+    },
+    {
+      "id": "desafio_treinamento_primeira_vez",
+      "xp_min": 70,
+      "xp_max": 150,
+      "regras": "Valor exato no cartao do desafio."
+    },
+    {
+      "id": "desafio_treinamento_repetido",
+      "fator_repeticao": 0.6,
+      "regras": "100/60/36/22/13/8% no mesmo dia de jogo (janela movel de 24h)."
+    },
+    {
+      "id": "feito_cooperacao",
+      "xp": 15,
+      "teto_por_partida": 90,
+      "regras": "Precisa ter efeito real para a equipe."
+    },
+    {
+      "id": "comunicacao_util",
+      "xp": 10,
+      "teto_por_partida": 40
+    },
+    {
+      "id": "dominio_objetivo_sem_dano",
+      "xp": 40
+    },
+    {
+      "id": "dominio_objetivo_sem_deteccao",
+      "xp": 40,
+      "hipotese": "Depende de sistema de deteccao/furtividade - confirmar com Joao."
+    },
+    {
+      "id": "dominio_precisao_gadget",
+      "xp": 30
+    },
+    {
+      "id": "exploracao_descoberta",
+      "xp": 20,
+      "teto_por_partida": 60,
+      "regras": "Permanente por jogador; revisitar nao rende."
+    },
+    {
+      "id": "aprendizado_guia_aplicado",
+      "xp": 25
+    },
+    {
+      "id": "elogio_fair_play",
+      "xp": 10,
+      "teto_por_dia_de_jogo": 30
+    },
+    {
+      "id": "objetivo_rotativo",
+      "xp_min": 50,
+      "xp_max": 100
+    },
+    {
+      "id": "abate_isolado",
+      "xp": 0,
+      "regras": "Abate fora de objetivo nao rende XP direto."
+    }
+  ],
+  "anti_grind": {
+    "repeticao_mesmo_mapa_modo": "Conclusao integral nas 3 primeiras seguidas; 4a vale 70%, depois piso de 50%. Objetivos/cooperacao/dominio sem reducao.",
+    "teto_diario_xp_total": null
+  },
+  "rank": {
+    "status": "DECIDIDO pelo Mateus em 2027-01-01: 5 divisoes, Bronze a Diamante; a ranqueada se adapta as 5. Resta ao Joao: regra de subida/descida e conta online ou local (B-03/B-06).",
+    "regra_skin": "Uma skin por divisao alcancada; permanente; vale a maior divisao ja alcancada, mesmo caindo depois.",
+    "divisoes": [
+      {
+        "ordem": 1,
+        "id": "rank_01",
+        "skin": "skin_rank_01",
+        "nome": "Bronze"
+      },
+      {
+        "ordem": 2,
+        "id": "rank_02",
+        "skin": "skin_rank_02",
+        "nome": "Prata"
+      },
+      {
+        "ordem": 3,
+        "id": "rank_03",
+        "skin": "skin_rank_03",
+        "nome": "Ouro"
+      },
+      {
+        "ordem": 4,
+        "id": "rank_04",
+        "skin": "skin_rank_04",
+        "nome": "Platina"
+      },
+      {
+        "ordem": 5,
+        "id": "rank_05",
+        "skin": "skin_rank_05",
+        "nome": "Diamante"
+      }
+    ]
+  },
+  "conquistas_familias": [
+    {
+      "id": "treinamento",
+      "skin": "skin_conquista_treinamento"
+    },
+    {
+      "id": "dominio_funcao",
+      "skin": "skin_conquista_dominio_funcao"
+    },
+    {
+      "id": "cooperacao",
+      "skin": "skin_conquista_cooperacao"
+    },
+    {
+      "id": "exploracao",
+      "skin": "skin_conquista_exploracao"
+    },
+    {
+      "id": "cqb",
+      "skin": "skin_conquista_cqb"
+    },
+    {
+      "id": "fair_play",
+      "skin": "skin_conquista_fair_play"
+    }
+  ]
+}
